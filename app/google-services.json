@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "195769636972",
+    "firebase_url": "https://cat1-b075e-default-rtdb.firebaseio.com",
+    "project_id": "cat1-b075e",
+    "storage_bucket": "cat1-b075e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:195769636972:android:b86c2a84d0fcaf9f6ee049",
+        "android_client_info": {
+          "package_name": "com.example.studentregistrationschool"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB7iAuwqFGBc9DzCaqZXhj5zWD6OyUt7cM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
