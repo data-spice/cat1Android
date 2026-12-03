@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "registrations": {
+      ".read": true,
+      "$registration": {
+        ".write": "newData.hasChildren(['full_name', 'id_number', 'registration_number', 'payment']) && newData.child('payment/status').val() === 'CONFIRMED'"
+      }
+    }
+  }
+}
