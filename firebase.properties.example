@@ -1,0 +1,12 @@
+# Copy this file to firebase.properties and paste values from Firebase project settings.
+# The file is ignored by Git so credentials are not committed.
+FIREBASE_API_KEY=
+FIREBASE_APP_ID=
+FIREBASE_PROJECT_ID=
+FIREBASE_DATABASE_URL=https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com
+
+# Optional HTTPS backend that starts an M-PESA STK push and returns JSON like:
+# {"success":true,"receipt":"ABC123XYZ"}
+# When blank, the app uses its built-in test payment confirmation flow.
+MPESA_ENDPOINT=
+MPESA_API_KEY=
