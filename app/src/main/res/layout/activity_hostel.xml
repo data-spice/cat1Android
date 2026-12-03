@@ -1,0 +1,41 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/screen_background" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Hostel Application" android:textColor="@color/text_primary"
+            android:textStyle="bold" android:textSize="24sp" android:gravity="center" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Hostel Details" android:textSize="18sp" android:textStyle="bold"
+            android:textColor="@color/text_primary" android:layout_marginTop="20dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Select your preferred hostel and room."
+            android:textColor="@color/text_secondary" android:textSize="14sp" android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="4dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Accommodation" android:textColor="@color/text_primary" android:textSize="18sp"
+                android:textStyle="bold" android:layout_marginBottom="6dp" />
+            <EditText android:id="@+id/hostelStudentId" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Student ID number" android:enabled="false" android:minHeight="56dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Hostel location"
+                android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="14sp" android:layout_marginTop="14dp" />
+            <Spinner android:id="@+id/hostelLocation" android:layout_width="match_parent" android:layout_height="56dp"
+                android:paddingStart="8dp" android:paddingEnd="8dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Room type"
+                android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="14sp" android:layout_marginTop="10dp" />
+            <Spinner android:id="@+id/roomType" android:layout_width="match_parent" android:layout_height="56dp"
+                android:paddingStart="8dp" android:paddingEnd="8dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Room sharing"
+                android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="14sp" android:layout_marginTop="14dp" />
+            <RadioGroup android:id="@+id/sharingGroup" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <RadioButton android:id="@+id/sharable" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sharable" />
+                <RadioButton android:id="@+id/notSharable" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Not sharable" />
+            </RadioGroup>
+            <Button android:id="@+id/nextPayment" android:layout_width="match_parent" android:layout_height="56dp"
+                android:text="Continue to payment" android:layout_marginTop="18dp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

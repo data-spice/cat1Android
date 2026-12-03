@@ -1,0 +1,44 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/screen_background" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Fee Payment" android:textColor="@color/text_primary"
+            android:textStyle="bold" android:textSize="24sp" android:gravity="center" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Payment Details" android:textSize="18sp" android:textStyle="bold"
+            android:textColor="@color/text_primary" android:layout_marginTop="20dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Enter your phone number and amount."
+            android:textColor="@color/text_secondary" android:textSize="14sp" android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="4dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Payment details" android:textColor="@color/text_primary" android:textSize="18sp"
+                android:textStyle="bold" android:layout_marginBottom="6dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Student ID"
+                android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="14sp" />
+            <EditText android:id="@+id/paymentStudentId" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:enabled="false" android:minHeight="56dp" />
+            <EditText android:id="@+id/phoneNumber" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="M-PESA phone number (07XXXXXXXX)" android:inputType="phone" android:singleLine="true"
+                android:autofillHints="phone" android:minHeight="56dp" />
+            <EditText android:id="@+id/amount" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Amount (KES)" android:inputType="numberDecimal" android:singleLine="true"
+                android:minHeight="56dp" />
+            <Button android:id="@+id/payButton" android:layout_width="match_parent" android:layout_height="56dp"
+                android:text="Request M-PESA payment" android:layout_marginTop="18dp" />
+        </LinearLayout>
+        <TextView android:id="@+id/paymentStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Payment not initiated" android:textColor="@color/text_secondary"
+            android:gravity="center" android:padding="18dp" android:textSize="14sp" android:layout_marginTop="10dp" />
+        <Button android:id="@+id/viewSummaryButton" android:layout_width="match_parent"
+            android:layout_height="56dp" android:text="View registration summary"
+            android:visibility="gone" android:layout_marginTop="8dp" />
+        <Button android:id="@+id/newRegistrationButton" android:layout_width="match_parent"
+            android:layout_height="56dp" android:text="Start another registration"
+            android:visibility="gone" android:layout_marginTop="8dp" />
+    </LinearLayout>
+</ScrollView>

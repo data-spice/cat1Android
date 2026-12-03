@@ -1,0 +1,43 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/screen_background" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Library Book Request" android:textColor="@color/text_primary"
+            android:textStyle="bold" android:textSize="24sp" android:gravity="center" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Enter book details" android:textSize="18sp" android:textStyle="bold"
+            android:textColor="@color/text_primary" android:layout_marginTop="20dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Fill in the book information below."
+            android:textColor="@color/text_secondary" android:textSize="14sp" android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="4dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Book details" android:textColor="@color/text_primary" android:textSize="18sp"
+                android:textStyle="bold" android:layout_marginBottom="6dp" />
+            <EditText android:id="@+id/studentId" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Student ID number" android:inputType="number" android:singleLine="true" android:minHeight="56dp" />
+            <EditText android:id="@+id/isbn" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Book ISBN" android:inputType="text" android:singleLine="true" android:minHeight="56dp" />
+            <EditText android:id="@+id/author" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Author" android:inputType="textCapWords" android:singleLine="true" android:minHeight="56dp" />
+            <EditText android:id="@+id/bookTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Book title" android:inputType="textCapWords" android:singleLine="true" android:minHeight="56dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Date borrowed"
+                android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="14sp" android:layout_marginTop="12dp" />
+            <EditText android:id="@+id/dateBorrowed" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Choose date" android:focusable="false" android:clickable="true" android:minHeight="56dp"
+                android:drawableEnd="@android:drawable/ic_menu_my_calendar" android:contentDescription="Choose date borrowed" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Date of return"
+                android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="14sp" android:layout_marginTop="8dp" />
+            <EditText android:id="@+id/dateReturn" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Choose date" android:focusable="false" android:clickable="true" android:minHeight="56dp"
+                android:drawableEnd="@android:drawable/ic_menu_my_calendar" android:contentDescription="Choose return date" />
+            <Button android:id="@+id/nextHostel" android:layout_width="match_parent" android:layout_height="56dp"
+                android:text="Continue to hostel" android:layout_marginTop="20dp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="brand_primary">#2457C5</color>
+    <color name="brand_dark">#183B86</color>
+    <color name="screen_background">#121212</color>
+    <color name="text_primary">#F2F2F2</color>
+    <color name="text_secondary">#B8B8B8</color>
+    <color name="surface_card">#1E1E1E</color>
+</resources>

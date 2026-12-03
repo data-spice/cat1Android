@@ -1,0 +1,59 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/screen_background" android:fillViewport="true">
+    <LinearLayout android:id="@+id/main" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Student Registration" android:textColor="@color/text_primary"
+            android:textStyle="bold" android:textSize="24sp" android:gravity="center" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Enter student details" android:textColor="@color/text_primary"
+            android:textSize="18sp" android:textStyle="bold" android:layout_marginTop="20dp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Personal and academic information"
+            android:textColor="@color/text_secondary" android:textSize="14sp" android:layout_marginTop="4dp" android:layout_marginBottom="12dp" />
+        <TextView android:id="@+id/connectivityStatus" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:padding="10dp" android:gravity="center"
+            android:text="Checking connection…" android:textStyle="bold"
+            android:textColor="@color/text_secondary" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="4dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Personal details" android:textColor="@color/text_primary" android:textSize="18sp"
+                android:textStyle="bold" android:layout_marginBottom="6dp" />
+            <EditText android:id="@+id/fullName" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Full names" android:inputType="textCapWords" android:singleLine="true"
+                android:autofillHints="name" android:minHeight="56dp" />
+            <EditText android:id="@+id/idNumber" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="National ID number" android:inputType="number" android:singleLine="true"
+                android:autofillHints="identityNumber" android:minHeight="56dp" />
+            <EditText android:id="@+id/regNumber" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:hint="Registration number" android:inputType="textCapCharacters" android:singleLine="true"
+                android:minHeight="56dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Gender"
+                android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="14sp"
+                android:layout_marginTop="14dp" />
+            <RadioGroup android:id="@+id/genderGroup" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <RadioButton android:id="@+id/male" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="Male" />
+                <RadioButton android:id="@+id/female" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="Female" />
+            </RadioGroup>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Course"
+                android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="14sp"
+                android:layout_marginTop="10dp" />
+            <Spinner android:id="@+id/courseSpinner" android:layout_width="match_parent" android:layout_height="56dp"
+                android:paddingStart="8dp" android:paddingEnd="8dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Department"
+                android:textColor="@color/text_primary" android:textStyle="bold" android:textSize="14sp"
+                android:layout_marginTop="8dp" />
+            <Spinner android:id="@+id/departmentSpinner" android:layout_width="match_parent" android:layout_height="56dp"
+                android:paddingStart="8dp" android:paddingEnd="8dp" />
+            <Button android:id="@+id/registerButton" android:layout_width="match_parent" android:layout_height="56dp"
+                android:layout_marginTop="20dp" android:text="Continue to library" />
+        </LinearLayout>
+        <Button android:id="@+id/summariesButton" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="Print registration summaries" />
+    </LinearLayout>
+</ScrollView>
