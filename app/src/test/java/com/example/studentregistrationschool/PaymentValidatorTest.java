@@ -18,6 +18,20 @@ public class PaymentValidatorTest {
         assertNull(PaymentValidator.normalizeKenyanPhone(null));
     }
 
+    @Test
+    public void acceptsCommonPhoneFormattingCharacters() {
+        assertEquals("254712345678", PaymentValidator.normalizeKenyanPhone("0712-345-678"));
+        assertEquals("254712345678", PaymentValidator.normalizeKenyanPhone("(0712) 345 678"));
+    }
+
+    @Test
+    public void rejectsLettersAndUnsupportedCharacters() {
+        assertNull(PaymentValidator.normalizeKenyanPhone("0712abc345678"));
+        assertNull(PaymentValidator.normalizeKenyanPhone("0712@345678"));
+        assertNull(PaymentValidator.normalizeKenyanPhone("0712+345678"));
+        assertNull(PaymentValidator.normalizeKenyanPhone(""));
+    }
+
     @Test public void acceptsWholeShillingAmounts() {
         assertEquals(Long.valueOf(1), PaymentValidator.parseWholeShillingAmount("1"));
         assertEquals(Long.valueOf(1250), PaymentValidator.parseWholeShillingAmount(" 1250 "));
