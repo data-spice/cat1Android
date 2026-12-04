@@ -5,8 +5,9 @@ FIREBASE_APP_ID=
 FIREBASE_PROJECT_ID=
 FIREBASE_DATABASE_URL=https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com
 
-# Optional HTTPS backend that starts an M-PESA STK push and returns JSON like:
-# {"success":true,"receipt":"ABC123XYZ"}
-# When blank, the app uses its built-in test payment confirmation flow.
+# HTTPS endpoint exposed by the server/ sample, for example:
+# https://payments.example.com/mpesa/stk-push
 MPESA_ENDPOINT=
-MPESA_API_KEY=
+
+# Debug builds only. This never calls Daraja and must remain false for real payments.
+MPESA_DEMO_MODE=false

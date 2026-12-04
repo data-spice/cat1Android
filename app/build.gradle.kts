@@ -9,10 +9,16 @@ val privateConfig = Properties().apply {
     if (configFile.exists()) configFile.inputStream().use { load(it) }
 }
 
+fun rawConfigValue(name: String): String =
+    privateConfig.getProperty(name) ?: providers.gradleProperty(name).orNull ?: ""
+
 fun configValue(name: String): String =
-    (privateConfig.getProperty(name) ?: providers.gradleProperty(name).orNull ?: "")
+    rawConfigValue(name)
         .replace("\\", "\\\\")
         .replace("\"", "\\\"")
+
+fun configBoolean(name: String): Boolean =
+    rawConfigValue(name).equals("true", ignoreCase = true)
 
 android {
     namespace = "com.example.studentregistrationschool"
@@ -35,7 +41,7 @@ android {
         buildConfigField("String", "FIREBASE_PROJECT_ID", "\"${configValue("FIREBASE_PROJECT_ID")}\"")
         buildConfigField("String", "FIREBASE_DATABASE_URL", "\"${configValue("FIREBASE_DATABASE_URL")}\"")
         buildConfigField("String", "MPESA_ENDPOINT", "\"${configValue("MPESA_ENDPOINT")}\"")
-        buildConfigField("String", "MPESA_API_KEY", "\"${configValue("MPESA_API_KEY")}\"")
+        buildConfigField("boolean", "MPESA_DEMO_MODE", configBoolean("MPESA_DEMO_MODE").toString())
     }
 
     buildTypes {

@@ -17,4 +17,18 @@ public class PaymentValidatorTest {
         assertNull(PaymentValidator.normalizeKenyanPhone("07123"));
         assertNull(PaymentValidator.normalizeKenyanPhone(null));
     }
+
+    @Test public void acceptsWholeShillingAmounts() {
+        assertEquals(Long.valueOf(1), PaymentValidator.parseWholeShillingAmount("1"));
+        assertEquals(Long.valueOf(1250), PaymentValidator.parseWholeShillingAmount(" 1250 "));
+        assertEquals(Long.valueOf(25), PaymentValidator.parseWholeShillingAmount("25.00"));
+    }
+
+    @Test public void rejectsFractionalOrInvalidAmounts() {
+        assertNull(PaymentValidator.parseWholeShillingAmount("10.50"));
+        assertNull(PaymentValidator.parseWholeShillingAmount("0"));
+        assertNull(PaymentValidator.parseWholeShillingAmount("-1"));
+        assertNull(PaymentValidator.parseWholeShillingAmount("not-a-number"));
+        assertNull(PaymentValidator.parseWholeShillingAmount(null));
+    }
 }

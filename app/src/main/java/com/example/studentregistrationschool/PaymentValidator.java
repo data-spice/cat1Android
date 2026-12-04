@@ -10,4 +10,14 @@ final class PaymentValidator {
         if (digits.matches("254(7|1)\\d{8}")) return digits;
         return null;
     }
+
+    static Long parseWholeShillingAmount(String raw) {
+        try {
+            java.math.BigDecimal amount = new java.math.BigDecimal(raw == null ? "" : raw.trim());
+            long value = amount.longValueExact();
+            return value >= 1 ? value : null;
+        } catch (ArithmeticException | NumberFormatException error) {
+            return null;
+        }
+    }
 }

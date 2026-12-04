@@ -1,0 +1,17 @@
+*.iml
+.gradle/
+gradle/gradle-daemon-jvm.properties
+local.properties
+firebase.properties
+app/google-services.json
+.idea/
+.DS_Store
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+server/.env
+server/node_modules/
+npm-debug.log*

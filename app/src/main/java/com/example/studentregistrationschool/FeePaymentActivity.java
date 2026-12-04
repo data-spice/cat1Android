@@ -1,5 +1,6 @@
 package com.example.studentregistrationschool;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -11,6 +12,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.Locale;
+import java.util.UUID;
 
 public class FeePaymentActivity extends AppCompatActivity {
     private EditText paymentStudentId, phoneNumber, amount;
@@ -18,6 +20,7 @@ public class FeePaymentActivity extends AppCompatActivity {
     private TextView paymentStatus;
     private RegistrationRecord record;
     private RegistrationStore store;
+    private MpesaGateway.Request activePayment;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -71,28 +74,61 @@ public class FeePaymentActivity extends AppCompatActivity {
             phoneNumber.setError("Enter a valid Safaricom number, for example 0712345678");
             return;
         }
-        double value;
-        try { value = Double.parseDouble(amount.getText().toString().trim()); }
-        catch (NumberFormatException error) { amount.setError("Enter a valid amount"); return; }
-        if (!Double.isFinite(value) || value < 1) { amount.setError("Amount must be at least KES 1"); return; }
+        Long parsedAmount = PaymentValidator.parseWholeShillingAmount(
+                amount.getText().toString());
+        if (parsedAmount == null) {
+            amount.setError("Enter a whole amount of at least KES 1");
+            return;
+        }
+        long value = parsedAmount;
+
+        if (BuildConfig.DEBUG && BuildConfig.MPESA_DEMO_MODE) {
+            showDemoConfirmation(normalizedPhone, value);
+            return;
+        }
 
         payButton.setEnabled(false);
         paymentStatus.setText("Sending M-PESA payment prompt…");
-        MpesaGateway.request(this, normalizedPhone, value, record.registrationNumber,
+        activePayment = MpesaGateway.request(normalizedPhone, value, record.registrationNumber,
                 new MpesaGateway.Callback() {
                     @Override public void onConfirmed(String receipt) {
-                        store.confirmPayment(record.registrationNumber, normalizedPhone, value, receipt);
-                        SyncScheduler.enqueue(FeePaymentActivity.this);
-                        showConfirmed(receipt, RegistrationStore.SYNC_PENDING);
-                        Toast.makeText(FeePaymentActivity.this,
-                                "Payment confirmed. Registration complete.", Toast.LENGTH_LONG).show();
+                        activePayment = null;
+                        completePayment(normalizedPhone, value, receipt);
                     }
 
                     @Override public void onFailure(String message) {
+                        activePayment = null;
                         payButton.setEnabled(true);
                         paymentStatus.setText(message + ". Registration is not confirmed.");
                     }
                 });
+    }
+
+    private void showDemoConfirmation(String normalizedPhone, long value) {
+        new AlertDialog.Builder(this)
+                .setTitle("Demo payment — no money will move")
+                .setMessage(String.format(Locale.getDefault(),
+                        "Simulate a payment of KES %d from %s?", value, normalizedPhone))
+                .setPositiveButton("Confirm demo payment", (dialog, which) ->
+                        completePayment(normalizedPhone, value,
+                                "DEMO-" + UUID.randomUUID().toString()
+                                        .replace("-", "").substring(0, 8)
+                                        .toUpperCase(Locale.ROOT)))
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void completePayment(String normalizedPhone, long value, String receipt) {
+        store.confirmPayment(record.registrationNumber, normalizedPhone, value, receipt);
+        SyncScheduler.enqueue(this);
+        showConfirmed(receipt, RegistrationStore.SYNC_PENDING);
+        Toast.makeText(this,
+                "Payment confirmed. Registration complete.", Toast.LENGTH_LONG).show();
+    }
+
+    @Override protected void onDestroy() {
+        if (activePayment != null) activePayment.cancel();
+        super.onDestroy();
     }
 
     private void showConfirmed(String receipt, String syncStatus) {
