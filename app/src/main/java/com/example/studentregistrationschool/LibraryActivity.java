@@ -100,7 +100,22 @@ public class LibraryActivity extends AppCompatActivity {
             return;
         }
 
-        if (returned.compareTo(borrowed) < 0) {
+        dateBorrowed.setError(null);
+        dateReturn.setError(null);
+
+        if (!LibraryDateValidator.isValidDate(borrowed)) {
+            dateBorrowed.setError("Enter a valid date in yyyy-MM-dd format");
+            return;
+        }
+
+        if (!LibraryDateValidator.isValidDate(returned)) {
+            dateReturn.setError("Enter a valid date in yyyy-MM-dd format");
+            return;
+        }
+
+        if (!LibraryDateValidator.isReturnDateOnOrAfterBorrowed(
+                borrowed, returned)) {
+
             dateReturn.setError("Return date cannot be before borrowed date");
             return;
         }
